@@ -45,6 +45,9 @@ def scan_and_sanitize(text: str) -> InjectionScanResult:
             sanitized_lines.append(line)
 
     sanitized = "\n".join(sanitized_lines)
+    if reasons:
+        for pattern in INJECTION_PATTERNS:
+            sanitized = pattern.sub(NEUTRALIZED_LINE, sanitized)
     return InjectionScanResult(
         suspicious=bool(reasons),
         reasons=reasons,
